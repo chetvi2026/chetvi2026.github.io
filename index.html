@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning to Code</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --surface: #16161a;
+      --border: #2a2a32;
+      --text: #e8e8f0;
+      --muted: #7a7a8c;
+      --accent: #6ee7b7;
+      --accent2: #818cf8;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 1.25rem;
+    }
+
+    /* NAV */
+    nav {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* HERO */
+    .hero {
+      width: 100%;
+      max-width: 720px;
+      padding: 5rem 0 3.5rem;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent2);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    h1 span {
+      color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--accent); color: var(--bg); }
+
+    /* CURRENTLY LEARNING */
+    .section {
+      width: 100%;
+      max-width: 720px;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .tag {
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tag.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* PROGRESS */
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .progress-item { }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+    .progress-header span:last-child {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .bar-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width 1s ease;
+    }
+
+    /* FOOTER */
+    footer {
+      width: 100%;
+      max-width: 720px;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 480px) {
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="logo">~/learning</span>
+    <div class="nav-status">
+      <span class="dot"></span>
+      actively coding
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">// hello world</p>
+    <h1>I'm learning<br>to <span>build things</span><br>on the web.</h1>
+    <p class="hero-desc">
+      Started from zero. Taking it one line of code at a time.
+      This is my little corner of the internet while I figure it all out.
+    </p>
+    <a href="https://github.com" class="btn">→ github.com/chetvi2026</a>
+  </section>
+
+  <section class="section">
+    <p class="section-label">// currently learning</p>
+    <div class="stack">
+      <span class="tag active">HTML</span>
+      <span class="tag active">CSS</span>
+      <span class="tag active">JavaScript</span>
+      <span class="tag">React</span>
+      <span class="tag">Git</span>
+      <span class="tag">Node.js</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">// progress</p>
+    <div class="progress-list">
+      <div class="progress-item">
+        <div class="progress-header"><span>HTML</span><span>80%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span>CSS</span><span>60%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-header"><span>JavaScript</span><span>30%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:30%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>built by me 🙂</span>
+    <span>2026</span>
+  </footer>
+
+</body>
+</html>
